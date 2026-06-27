@@ -1,0 +1,8 @@
+{
+  "name": "Aura BMI Calculator",
+  "description": "A premium, production-quality BMI Calculator built with HTML, CSS, and Vanilla JavaScript. Features realtime calc, historical tracking, export, dark mode, and fluid animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

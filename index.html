@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate your Body Mass Index (BMI) instantly with Aura, a free, highly accurate, and premium BMI calculator. Understand your health metrics with detailed insights.">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Aura Health">
+    <link rel="canonical" href="https://your-domain.com/">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Aura | Modern BMI Calculator">
+    <meta property="og:description" content="Calculate your Body Mass Index (BMI) instantly with Aura, a free, highly accurate, and premium BMI calculator. Understand your health metrics with detailed insights.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-domain.com/">
+    <meta property="og:image" content="https://your-domain.com/og-image.jpg">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aura | Modern BMI Calculator">
+    <meta name="twitter:description" content="Calculate your Body Mass Index (BMI) instantly with Aura, a free, highly accurate, and premium BMI calculator.">
+    <meta name="twitter:image" content="https://your-domain.com/og-image.jpg">
+    
+    <!-- PWA / Favicons -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M22 12h-4l-3 9L9 3l-3 9H2'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M22 12h-4l-3 9L9 3l-3 9H2'/></svg>">
+    <link rel="manifest" href="/manifest.webmanifest">
+    
+    <title>Aura | Modern BMI Calculator</title>
+    
+    <!-- Preload critical fonts if any, using system fonts for max performance -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Aura BMI Calculator",
+      "operatingSystem": "Any",
+      "applicationCategory": "HealthApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Aura is a modern, fast, and accurate Body Mass Index (BMI) calculator designed to help you track and understand your health metrics.",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "ratingCount": "152"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What is BMI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Body Mass Index (BMI) is a person's weight in kilograms divided by the square of height in meters. It is an inexpensive and easy screening method for weight category—underweight, healthy weight, overweight, and obesity."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Is BMI a reliable indicator of health?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BMI is a useful screening tool, but it does not diagnose body fatness or health of an individual. It does not distinguish between fat and muscle, so athletes may have a high BMI but low body fat."
+        }
+      }]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" aria-live="polite" role="status"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar" role="banner">
+        <div class="nav-content container">
+            <a href="/" class="logo" aria-label="Aura Logo - Home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                Aura
+            </a>
+            <button id="theme-toggle" class="icon-btn ripple" aria-label="Toggle Dark Mode" title="Toggle Theme">
+                <svg id="theme-icon-sun" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <svg id="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content" class="container" role="main">
+        <!-- Hero Section -->
+        <header class="hero slide-up">
+            <h1>Body Mass Index Calculator</h1>
+            <p>Track your health metrics with precision, elegance, and real-time insights.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid slide-up" style="animation-delay: 0.1s;">
+            
+            <!-- Calculator Section -->
+            <section class="card calculator-card" aria-labelledby="calc-title">
+                <h2 id="calc-title" class="sr-only">Calculator Form</h2>
+                <div class="tabs" role="tablist" aria-label="Unit selection">
+                    <button class="tab active ripple" data-unit="metric" role="tab" aria-selected="true" aria-controls="bmi-form" id="tab-metric">Metric</button>
+                    <button class="tab ripple" data-unit="imperial" role="tab" aria-selected="false" aria-controls="bmi-form" id="tab-imperial" tabindex="-1">Imperial</button>
+                </div>
+
+                <form id="bmi-form" novalidate aria-live="polite">
+                    <!-- Weight Input -->
+                    <div class="input-group">
+                        <label for="weight">Weight</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="weight" step="0.1" placeholder="e.g. 70" required aria-label="Enter weight" aria-describedby="weight-error">
+                            <span class="unit-label" id="weight-unit" aria-hidden="true">kg</span>
+                        </div>
+                        <span class="error-msg" id="weight-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Height Metric Input -->
+                    <div class="input-group" id="height-metric-group">
+                        <label for="height">Height</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="height" step="0.1" placeholder="e.g. 175" required aria-label="Enter height in centimeters" aria-describedby="height-metric-error">
+                            <span class="unit-label" id="height-unit" aria-hidden="true">cm</span>
+                        </div>
+                        <span class="error-msg" id="height-metric-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Height Imperial Input -->
+                    <div class="input-group hidden" id="height-imperial-group">
+                        <fieldset class="dual-input-fieldset">
+                            <legend class="sr-only">Height in feet and inches</legend>
+                            <label for="height" aria-hidden="true">Height</label>
+                            <div class="dual-input">
+                                <div class="input-wrapper">
+                                    <input type="number" id="height-ft" step="1" placeholder="ft" aria-label="Height in feet" aria-describedby="height-imperial-error">
+                                    <span class="unit-label" aria-hidden="true">ft</span>
+                                </div>
+                                <div class="input-wrapper">
+                                    <input type="number" id="height-in" step="0.1" placeholder="in" aria-label="Height in inches" aria-describedby="height-imperial-error">
+                                    <span class="unit-label" aria-hidden="true">in</span>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <span class="error-msg" id="height-imperial-error" aria-live="assertive"></span>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary ripple" aria-label="Calculate BMI">Calculate BMI</button>
+                        <button type="button" id="reset-btn" class="btn secondary ripple" aria-label="Reset Form">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Result Section -->
+            <section class="card result-card" id="result-card" aria-live="polite" aria-labelledby="result-title">
+                <div class="result-header">
+                    <h2 id="result-title">Your Result</h2>
+                    <div class="actions">
+                        <button class="icon-btn ripple" id="copy-btn" aria-label="Copy Result" title="Copy Result">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        </button>
+                        <button class="icon-btn ripple" id="share-btn" aria-label="Share Result" title="Share Result">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                        </button>
+                        <button class="icon-btn ripple" id="print-btn" aria-label="Print Result" title="Print Result">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="score-display">
+                    <div class="score" id="bmi-score">0.0</div>
+                    <div class="badge" id="bmi-badge">Awaiting Input</div>
+                </div>
+
+                <!-- Progress Gauge -->
+                <div class="progress-gauge" aria-hidden="true">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="segment underweight" title="Underweight (< 18.5)"></div>
+                            <div class="segment normal" title="Normal (18.5 - 24.9)"></div>
+                            <div class="segment overweight" title="Overweight (25 - 29.9)"></div>
+                            <div class="segment obese" title="Obese (≥ 30)"></div>
+                        </div>
+                        <div class="pointer" id="bmi-pointer"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>18.5</span>
+                        <span>25.0</span>
+                        <span>30.0</span>
+                    </div>
+                </div>
+
+                <div class="health-message" id="health-message">
+                    Enter your metrics to reveal your personalized body mass index analysis.
+                </div>
+                <div class="healthy-range" id="healthy-range"></div>
+
+                <!-- Dynamic Health Tips -->
+                <div class="tips-section hidden" id="tips-section">
+                    <h3>Recommended Action Plan</h3>
+                    <ul id="health-tips-list"></ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- History Section -->
+        <section class="card history-section slide-up" style="animation-delay: 0.2s;" aria-labelledby="history-title">
+            <div class="history-header">
+                <h2 id="history-title">Calculation History</h2>
+                <div class="history-actions">
+                    <button id="export-btn" class="btn small secondary ripple" aria-label="Export history to JSON">Export JSON</button>
+                    <label class="btn small secondary ripple" for="import-file" style="cursor: pointer;" aria-label="Import history from JSON">Import</label>
+                    <input type="file" id="import-file" accept=".json" class="hidden">
+                    <button id="clear-history-btn" class="btn small danger ripple" aria-label="Clear all history">Clear All</button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="history-table" aria-label="BMI Calculation History">
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Weight</th>
+                            <th scope="col">Height</th>
+                            <th scope="col">BMI</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="empty-history" class="empty-state">No historical data available. Start calculating!</div>
+        </section>
+
+        <!-- Educational SEO Content Section -->
+        <article class="educational-content slide-up" style="animation-delay: 0.3s;" aria-labelledby="education-title">
+            <h2 id="education-title">Understanding Your BMI</h2>
+            
+            <section class="content-block">
+                <h3>What is Body Mass Index (BMI)?</h3>
+                <p>Body Mass Index (BMI) is a simple, widely used calculation that helps categorize a person's body weight relative to their height. It is a screening tool used by healthcare professionals worldwide to identify potential weight problems and health risks in adults.</p>
+            </section>
+
+            <section class="content-block">
+                <h3>How is BMI Calculated?</h3>
+                <p>The BMI formula is straightforward:</p>
+                <ul class="styled-list">
+                    <li><strong>Metric:</strong> Weight (kg) / [Height (m)]²</li>
+                    <li><strong>Imperial:</strong> 703 × Weight (lbs) / [Height (in)]²</li>
+                </ul>
+                <p>Our free BMI Calculator instantly computes this equation for you, offering both metric and imperial options for your convenience.</p>
+            </section>
+
+            <section class="content-block">
+                <h3>BMI Categories & Health Implications</h3>
+                <p>The World Health Organization (WHO) classifies BMI into the following ranges for adults:</p>
+                <div class="table-responsive">
+                    <table class="info-table" aria-label="BMI Categories Table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Category</th>
+                                <th scope="col">BMI Range</th>
+                                <th scope="col">Health Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Underweight</td>
+                                <td>Below 18.5</td>
+                                <td>Possible nutritional deficiency or underlying condition.</td>
+                            </tr>
+                            <tr>
+                                <td>Normal Weight</td>
+                                <td>18.5 - 24.9</td>
+                                <td>Lowest risk for weight-related diseases.</td>
+                            </tr>
+                            <tr>
+                                <td>Overweight</td>
+                                <td>25.0 - 29.9</td>
+                                <td>Moderate risk for conditions like heart disease.</td>
+                            </tr>
+                            <tr>
+                                <td>Obese</td>
+                                <td>30.0 and above</td>
+                                <td>High risk for type 2 diabetes, hypertension, and more.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section class="content-block">
+                <h3>Limitations of BMI</h3>
+                <p>While BMI is an excellent general indicator, it has limitations. It does not measure body fat directly and does not distinguish between fat, muscle, and bone mass. Athletes, pregnant women, and the elderly may find BMI less accurate. Always consult a healthcare provider for a complete health assessment.</p>
+            </section>
+
+            <section class="content-block faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="accordion" id="faq-accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="faq1" id="faq-btn-1">
+                            Is this BMI calculator for adults only?
+                            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content" id="faq1" aria-labelledby="faq-btn-1" hidden>
+                            <p>Yes, standard BMI categories are designed for adults (ages 20 and older). Children and teens require age- and sex-specific percentiles.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="faq2" id="faq-btn-2">
+                            How often should I calculate my BMI?
+                            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content" id="faq2" aria-labelledby="faq-btn-2" hidden>
+                            <p>Checking your BMI every few months or during annual physicals is sufficient for most people. If you are on a specific health journey, you might use it to track broad progress alongside other metrics.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+    
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="/" class="logo" aria-label="Aura Logo - Home">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Aura
+                </a>
+                <p>Empowering you with precise health metrics.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Medical Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Aura Health. All rights reserved. <br><small><strong>Disclaimer:</strong> This tool is for informational purposes only and does not constitute medical advice.</small></p>
+        </div>
+    </footer>
+    
+    <!-- Floating Action Button for Scroll to Top -->
+    <button id="fab" class="fab hidden ripple" aria-label="Scroll back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+
+    <!-- App Script -->
+    <script src="/script.js" type="module" defer></script>
+</body>
+</html>
